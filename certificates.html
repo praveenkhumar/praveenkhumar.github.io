@@ -30,40 +30,54 @@
   <meta name="twitter:description" content="Explore the professional certifications directory of Praveen Kumar, featuring credentials in Cloud Architecture, GenAI, Machine Learning, and Backend Engineering." />
   <meta name="twitter:image" content="https://praveenkhumar.github.io/profile.jpg" />
 
+  <!-- Google Fonts: Roboto & Roboto Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111111'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='system-ui%2Csans-serif' font-size='22' font-weight='700' fill='%23ffffff'%3EPK%3C/text%3E%3C/svg%3E">
 
   <style>
     /* ──────────────────────────────────────────
-       APPLE DESIGN SYSTEM TOKENS & SURFACES
+       GOOGLE MATERIAL DESIGN 3 TOKENS
     ────────────────────────────────────────── */
     :root {
-      --bg-base: #fbfbfd;
-      --bg-elevated: #ffffff;
-      --bg-secondary: #f5f5f7;
-      --bg-nav: rgba(251, 251, 253, 0.82);
+      /* M3 Light Color Palette */
+      --md-sys-color-primary: #0b57d0;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #d3e3fd;
+      --md-sys-color-on-primary-container: #041e49;
       
-      --label-primary: #1d1d1f;
-      --label-secondary: #6e6e73;
-      --label-tertiary: #86868b;
+      --md-sys-color-secondary: #00639b;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #c2e7ff;
+      --md-sys-color-on-secondary-container: #001d35;
       
-      --accent-blue: #0071e3;
-      --accent-blue-hover: #0077ed;
+      --md-sys-color-surface: #fdfcff;
+      --md-sys-color-on-surface: #1a1c1e;
+      --md-sys-color-on-surface-variant: #44474f;
       
-      --separator: rgba(0, 0, 0, 0.08);
-      --card-border: rgba(0, 0, 0, 0.06);
-      --card-border-hover: rgba(0, 0, 0, 0.14);
+      --md-sys-color-surface-container: #f3f3f7;
+      --md-sys-color-surface-container-high: #e7e8ec;
       
-      --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --md-sys-color-outline: #74777f;
+      --md-sys-color-outline-variant: #c4c6d0;
       
+      /* Typography */
+      --font-google: 'Roboto', sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+      
+      /* M3 Shape Radii */
+      --radius-xs: 4px;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 24px;
-      --radius-pill: 980px;
+      --radius-full: 9999px;
       
+      /* Layout & Animation */
       --max-width: 1040px;
-      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-google: cubic-bezier(0.2, 0, 0, 1);
     }
 
     *, *::before, *::after {
@@ -75,18 +89,15 @@
     html {
       scroll-behavior: smooth;
       text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       font-size: 16px;
     }
 
     body {
-      font-family: var(--font-apple);
-      background-color: var(--bg-base);
-      color: var(--label-primary);
-      line-height: 1.47059;
-      font-size: 17px;
-      letter-spacing: -0.022em;
+      font-family: var(--font-google);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      font-size: 16px;
       overflow-x: hidden;
     }
 
@@ -102,8 +113,8 @@
     }
 
     .icon-svg {
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
       fill: currentColor;
       display: inline-block;
       vertical-align: middle;
@@ -111,31 +122,29 @@
     }
 
     /* ──────────────────────────────────────────
-       APPLE TRANSLUCENT NAVIGATION
+       MATERIAL TOP APP BAR
     ────────────────────────────────────────── */
     header.site-nav {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: var(--bg-nav);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--separator);
+      background: var(--md-sys-color-surface);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      transition: box-shadow 0.3s ease;
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 52px;
+      height: 64px;
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 0 24px;
     }
     .nav-brand {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--label-primary);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
     }
     .nav-links {
       display: flex;
@@ -143,27 +152,25 @@
       gap: 24px;
     }
     .nav-item {
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--label-secondary);
-      transition: color 0.15s ease;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      transition: color 0.2s ease;
     }
     .nav-item:hover, .nav-item.active {
-      color: var(--label-primary);
+      color: var(--md-sys-color-primary);
     }
     .nav-cta {
-      background: var(--label-primary);
-      color: #ffffff;
-      font-size: 12px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      transition: background 0.2s var(--ease-apple);
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      transition: background 0.2s var(--ease-google);
     }
     .nav-cta:hover {
-      background: #333336;
+      background: #b1ddf9;
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
@@ -173,47 +180,45 @@
        HERO COMPONENT (DIRECTORY HEADER)
     ────────────────────────────────────────── */
     .hero-section {
-      padding: 48px 0 24px;
+      padding: 56px 0 32px;
     }
     .hero-text {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 12px;
     }
     .back-link {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
-      color: var(--accent-blue);
+      color: var(--md-sys-color-primary);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-      transition: gap 0.2s ease;
+      gap: 8px;
+      margin-bottom: 8px;
+      transition: padding-left 0.2s ease;
     }
     .back-link:hover {
-      gap: 8px;
+      padding-left: 4px;
     }
     .hero-eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--accent-blue);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      color: var(--md-sys-color-primary);
     }
     .hero-name {
-      font-size: clamp(32px, 4.5vw, 48px);
-      line-height: 1.08;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      color: var(--label-primary);
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--md-sys-color-on-surface);
     }
     .hero-tagline {
-      font-size: 17px;
-      line-height: 1.47;
+      font-size: 18px;
+      line-height: 28px;
       font-weight: 400;
-      letter-spacing: -0.018em;
-      color: var(--label-secondary);
+      color: var(--md-sys-color-on-surface-variant);
       max-width: 680px;
     }
 
@@ -221,7 +226,7 @@
        STATS ROW
     ────────────────────────────────────────── */
     .stats-section {
-      padding: 16px 0 24px;
+      padding: 16px 0 32px;
     }
     .stats-row {
       display: grid;
@@ -229,42 +234,38 @@
       gap: 16px;
     }
     @media (max-width: 640px) {
-      .stats-row { grid-template-columns: 1fr; gap: 12px; }
+      .stats-row { grid-template-columns: 1fr; gap: 16px; }
     }
     .stat-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: transform 0.25s var(--ease-apple), border-color 0.2s ease;
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: background 0.3s var(--ease-google);
     }
     .stat-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
+      background: var(--md-sys-color-surface-container);
     }
     .stat-num {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--label-primary);
-      line-height: 1.1;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--md-sys-color-primary);
+      line-height: 1.2;
     }
     .stat-desc {
-      font-size: 13px;
-      color: var(--label-secondary);
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
       font-weight: 500;
-      margin-top: 4px;
+      margin-top: 8px;
     }
 
     /* ──────────────────────────────────────────
-       APPLE SYSTEM SEARCH & FILTER SYSTEM
+       MATERIAL SEARCH & FILTER CHIPS
     ────────────────────────────────────────── */
     .filter-section {
-      padding: 12px 0 32px;
+      padding: 16px 0 40px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
     }
     .search-wrapper {
       position: relative;
@@ -272,82 +273,77 @@
     }
     .search-input {
       width: 100%;
-      height: 44px;
-      padding: 0 16px 0 42px;
-      font-family: var(--font-apple);
-      font-size: 15px;
-      letter-spacing: -0.015em;
-      background: rgba(0, 0, 0, 0.04);
-      border: 1px solid transparent;
-      border-radius: var(--radius-md);
-      color: var(--label-primary);
-      transition: all 0.2s var(--ease-apple);
+      height: 48px;
+      padding: 0 24px 0 48px;
+      font-family: var(--font-google);
+      font-size: 16px;
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: var(--radius-full);
+      color: var(--md-sys-color-on-surface);
+      transition: border-color 0.2s var(--ease-google), box-shadow 0.2s var(--ease-google);
       outline: none;
     }
     .search-input:focus {
-      background: var(--bg-elevated);
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 1px var(--md-sys-color-primary);
     }
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 18px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--label-tertiary);
+      color: var(--md-sys-color-on-surface-variant);
       pointer-events: none;
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
     }
     .filter-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 24px; /* Added spacing between search bar and chips */
     }
     .filter-btn {
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-family: var(--font-apple);
-      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-google);
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.01em;
       cursor: pointer;
-      background: var(--bg-secondary);
-      border: 1px solid var(--card-border);
-      color: var(--label-secondary);
-      transition: all 0.2s var(--ease-apple);
+      background: transparent;
+      border: 1px solid var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
+      transition: background 0.2s var(--ease-google), color 0.2s ease, border-color 0.2s ease;
     }
     .filter-btn:hover {
-      background: rgba(0, 0, 0, 0.08);
-      color: var(--label-primary);
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
     }
     .filter-btn.active {
-      background: var(--label-primary);
-      color: #ffffff;
-      border-color: var(--label-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
     }
 
     /* ──────────────────────────────────────────
        CERTIFICATIONS DIRECTORY GRIDS
     ────────────────────────────────────────── */
     .main-content {
-      padding-bottom: 72px;
+      padding-bottom: 80px;
     }
     .category-group {
-      margin-bottom: 48px;
+      margin-bottom: 56px;
     }
     .category-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--label-primary);
-      margin-bottom: 18px;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--separator);
-      padding-bottom: 10px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding-bottom: 16px;
     }
     .certs-grid {
       display: grid;
@@ -355,103 +351,103 @@
       gap: 16px;
     }
     .cert-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--card-border);
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple), border-color 0.2s ease;
+      gap: 12px;
+      transition: background 0.3s var(--ease-google);
     }
     .cert-card:hover { 
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.04);
+      background: var(--md-sys-color-surface-container);
     }
     .cert-platform {
       display: inline-flex;
       align-items: center;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--label-tertiary);
+      color: var(--md-sys-color-primary);
     }
     .cert-title { 
-      font-size: 15px; 
-      font-weight: 600; 
-      letter-spacing: -0.015em;
-      line-height: 1.4; 
+      font-size: 16px; 
+      font-weight: 500; 
+      line-height: 24px; 
       flex-grow: 1; 
-      color: var(--label-primary);
+      color: var(--md-sys-color-on-surface);
     }
     .cert-title a {
       transition: color 0.15s ease;
     }
     .cert-title a:hover {
-      color: var(--accent-blue);
+      color: var(--md-sys-color-primary);
     }
     .cert-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      padding-top: 16px;
     }
     .cert-date { 
       font-family: var(--font-mono); 
-      color: var(--label-tertiary); 
+      color: var(--md-sys-color-outline); 
       font-size: 12px;
     }
     .cert-badge {
       font-weight: 500;
-      padding: 3px 8px;
-      background: var(--bg-secondary);
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--card-border);
-      font-size: 11px;
-      color: var(--label-secondary);
+      padding: 4px 12px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
     }
 
     /* ──────────────────────────────────────────
-       FOOTER & FAB UTILITY
+       FOOTER & MATERIAL FAB
     ────────────────────────────────────────── */
     footer {
-      border-top: 1px solid var(--separator);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
       text-align: center;
-      padding: 40px 24px 60px;
-      font-size: 12px;
-      color: var(--label-tertiary);
-      background: var(--bg-secondary);
+      padding: 32px 24px 48px;
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      background: var(--md-sys-color-surface-container);
     }
     
     .fab-top {
       position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      color: var(--label-primary);
-      border: 1px solid var(--card-border);
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: none;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 8px 3px rgba(0,0,0,0.15);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+      transform: translateY(16px);
+      transition: opacity 0.25s var(--ease-google), transform 0.25s var(--ease-google), box-shadow 0.2s var(--ease-google);
       z-index: 90;
     }
+    .fab-top:hover {
+      box-shadow: 0 6px 10px 4px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
     .fab-top svg {
-      width: 16px;
-      height: 16px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
     .fab-top.visible {
@@ -463,7 +459,7 @@
 </head>
 <body>
 
-  <!-- APPLE TRANSLUCENT NAVIGATION BAR -->
+  <!-- MATERIAL TOP APP BAR -->
   <header class="site-nav" id="navBar">
     <div class="nav-inner">
       <span class="nav-brand">Praveen Kumar</span>
@@ -508,14 +504,14 @@
     </div>
   </section>
 
-  <!-- APPLE SYSTEM SEARCH & FILTER SYSTEM -->
+  <!-- MATERIAL SEARCH & FILTER SYSTEM -->
   <section class="filter-section">
     <div class="wrap">
       <div class="search-wrapper">
         <svg class="search-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
         <input type="text" id="searchInput" class="search-input" placeholder="Search certifications, platforms, or skills...">
       </div>
-      <div class="filter-chips" style="margin-top: 14px;">
+      <div class="filter-chips">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="python-dev">Python Development</button>
         <button class="filter-btn" data-filter="ai-ml">Machine Learning &amp; AI</button>
@@ -844,7 +840,7 @@
 
   </main>
 
-  <!-- BACK TO TOP FAB BUTTON -->
+  <!-- MATERIAL FAB (Floating Action Button) -->
   <button class="fab-top" id="fabTop" aria-label="Scroll to top" title="Scroll to top">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/>

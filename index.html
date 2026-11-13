@@ -31,40 +31,54 @@
   <meta property="twitter:description" content="Senior Backend & GenAI Engineer specializing in LangGraph, CrewAI, MCP, scalable distributed systems, Node.js, and Python." />
   <meta property="twitter:image" content="https://praveenkhumar.github.io/profile.jpg" />
 
+  <!-- Google Fonts: Roboto & Roboto Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111111'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='system-ui%2Csans-serif' font-size='22' font-weight='700' fill='%23ffffff'%3EPK%3C/text%3E%3C/svg%3E">
 
   <style>
     /* ──────────────────────────────────────────
-       APPLE DESIGN SYSTEM TOKENS & SURFACES
+       GOOGLE MATERIAL DESIGN 3 TOKENS
     ────────────────────────────────────────── */
     :root {
-      --bg-base: #fbfbfd;
-      --bg-elevated: #ffffff;
-      --bg-secondary: #f5f5f7;
-      --bg-nav: rgba(251, 251, 253, 0.82);
+      /* M3 Light Color Palette */
+      --md-sys-color-primary: #0b57d0;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #d3e3fd;
+      --md-sys-color-on-primary-container: #041e49;
       
-      --label-primary: #1d1d1f;
-      --label-secondary: #6e6e73;
-      --label-tertiary: #86868b;
+      --md-sys-color-secondary: #00639b;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #c2e7ff;
+      --md-sys-color-on-secondary-container: #001d35;
       
-      --accent-blue: #0071e3;
-      --accent-blue-hover: #0077ed;
+      --md-sys-color-surface: #fdfcff;
+      --md-sys-color-on-surface: #1a1c1e;
+      --md-sys-color-on-surface-variant: #44474f;
       
-      --separator: rgba(0, 0, 0, 0.08);
-      --card-border: rgba(0, 0, 0, 0.06);
-      --card-border-hover: rgba(0, 0, 0, 0.14);
+      --md-sys-color-surface-container: #f3f3f7;
+      --md-sys-color-surface-container-high: #e7e8ec;
       
-      --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --md-sys-color-outline: #74777f;
+      --md-sys-color-outline-variant: #c4c6d0;
       
+      /* Typography */
+      --font-google: 'Roboto', sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+      
+      /* M3 Shape Radii */
+      --radius-xs: 4px;
       --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-xl: 26px;
-      --radius-pill: 980px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
       
+      /* Layout & Animation */
       --max-width: 1040px;
-      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-google: cubic-bezier(0.2, 0, 0, 1);
     }
 
     *, *::before, *::after {
@@ -76,18 +90,15 @@
     html {
       scroll-behavior: smooth;
       text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       font-size: 16px;
     }
 
     body {
-      font-family: var(--font-apple);
-      background-color: var(--bg-base);
-      color: var(--label-primary);
-      line-height: 1.47059;
-      font-size: 17px;
-      letter-spacing: -0.022em;
+      font-family: var(--font-google);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      font-size: 16px;
       overflow-x: hidden;
     }
 
@@ -109,41 +120,39 @@
     }
 
     .icon-svg {
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
       fill: currentColor;
       display: inline-block;
       vertical-align: middle;
-      margin-right: 6px;
+      margin-right: 8px;
       flex-shrink: 0;
     }
 
     /* ──────────────────────────────────────────
-       APPLE TRANSLUCENT NAVIGATION
+       MATERIAL TOP APP BAR
     ────────────────────────────────────────── */
     header.site-nav {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: var(--bg-nav);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--separator);
+      background: var(--md-sys-color-surface);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      transition: box-shadow 0.3s ease;
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 52px;
+      height: 64px;
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 0 24px;
     }
     .nav-brand {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--label-primary);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
     }
     .nav-links {
       display: flex;
@@ -151,27 +160,25 @@
       gap: 24px;
     }
     .nav-item {
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--label-secondary);
-      transition: color 0.15s ease;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      transition: color 0.2s ease;
     }
     .nav-item:hover, .nav-item.active {
-      color: var(--label-primary);
+      color: var(--md-sys-color-primary);
     }
     .nav-cta {
-      background: var(--label-primary);
-      color: #ffffff;
-      font-size: 12px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      transition: background 0.2s var(--ease-apple);
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      transition: background 0.2s var(--ease-google);
     }
     .nav-cta:hover {
-      background: #333336;
+      background: #b1ddf9;
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
@@ -181,18 +188,18 @@
        HERO COMPONENT
     ────────────────────────────────────────── */
     .hero-section {
-      padding: 72px 0 64px;
+      padding: 80px 0;
     }
     .hero-layout {
       display: grid;
-      grid-template-columns: 1fr 200px;
-      gap: 56px;
+      grid-template-columns: 1fr 220px;
+      gap: 48px;
       align-items: center;
     }
     @media (max-width: 820px) {
       .hero-layout {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 40px;
       }
     }
     .hero-text {
@@ -202,92 +209,97 @@
       gap: 16px;
     }
     .hero-eyebrow {
-      font-size: 13px;
-      line-height: 1.38462;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--accent-blue);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      color: var(--md-sys-color-primary);
     }
     .hero-name {
-      font-size: clamp(38px, 5.2vw, 56px);
-      line-height: 1.05;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      color: var(--label-primary);
+      font-size: clamp(40px, 5.5vw, 57px);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.25px;
+      color: var(--md-sys-color-on-surface);
     }
     .hero-tagline {
-      font-size: 19px;
-      line-height: 1.45;
+      font-size: 18px;
+      line-height: 28px;
       font-weight: 400;
-      letter-spacing: -0.018em;
-      color: var(--label-secondary);
+      color: var(--md-sys-color-on-surface-variant);
       max-width: 720px;
+      margin-bottom: 8px;
     }
     .hero-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .hero-chip {
+      /* Material Filter/Suggestion Chip */
       display: inline-flex;
       align-items: center;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-secondary);
-      border: 1px solid var(--card-border);
-      color: var(--label-secondary);
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
+      background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .hero-chip:hover {
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+    .hero-chip .icon-svg {
+      color: var(--md-sys-color-primary);
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-top: 14px;
+      gap: 12px;
+      margin-top: 24px;
     }
     
-    /* Apple Pill Buttons */
+    /* Material Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 0 22px;
-      font-size: 15px;
+      height: 40px;
+      padding: 0 24px;
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.015em;
-      border-radius: var(--radius-pill);
-      transition: background 0.2s var(--ease-apple), transform 0.15s ease, border-color 0.2s ease;
+      border-radius: var(--radius-full);
+      transition: box-shadow 0.2s var(--ease-google), background 0.2s ease;
       cursor: pointer;
     }
     .btn-primary {
-      background: var(--accent-blue);
-      color: #ffffff;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
     }
     .btn-primary:hover {
-      background: var(--accent-blue-hover);
+      background: #094eb8;
+      box-shadow: 0 1px 3px 1px rgba(0,0,0,0.15), 0 1px 2px 0 rgba(0,0,0,0.3);
     }
     .btn-secondary {
-      background: rgba(0, 0, 0, 0.05);
-      color: var(--label-primary);
-      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--md-sys-color-primary);
+      border: 1px solid var(--md-sys-color-outline);
     }
     .btn-secondary:hover {
-      background: rgba(0, 0, 0, 0.08);
-      border-color: rgba(0, 0, 0, 0.12);
+      background: rgba(11, 87, 208, 0.08);
     }
 
     .hero-avatar-box {
-      width: 190px;
-      height: 190px;
-      border-radius: var(--radius-xl);
+      width: 220px;
+      height: 220px;
+      border-radius: var(--radius-full);
       overflow: hidden;
-      background: var(--bg-secondary);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.08);
+      background: var(--md-sys-color-surface-container);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -300,35 +312,32 @@
     }
     .avatar-initials {
       font-weight: 700;
-      font-size: 2.5rem;
-      color: var(--label-tertiary);
+      font-size: 3rem;
+      color: var(--md-sys-color-outline);
     }
 
     /* ──────────────────────────────────────────
        SECTION ARCHITECTURE & HEADERS
     ────────────────────────────────────────── */
     .section-block {
-      padding: 64px 0;
+      padding: 80px 0;
     }
     .section-header {
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--separator);
-      padding-bottom: 16px;
+      margin-bottom: 40px;
     }
     .section-label {
-      font-size: 13px;
-      line-height: 1.38;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--accent-blue);
-      margin-bottom: 4px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      color: var(--md-sys-color-primary);
+      margin-bottom: 8px;
     }
     .section-title {
-      font-size: clamp(26px, 3.5vw, 34px);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--label-primary);
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--md-sys-color-on-surface);
     }
 
     /* ──────────────────────────────────────────
@@ -337,7 +346,7 @@
     .about-layout {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
-      gap: 36px;
+      gap: 40px;
       align-items: start;
     }
     @media (max-width: 820px) {
@@ -345,19 +354,19 @@
     }
     .about-text p {
       font-size: 16px;
-      line-height: 1.65;
-      color: var(--label-secondary);
-      margin-bottom: 18px;
+      line-height: 24px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 24px;
     }
     .about-text strong {
-      color: var(--label-primary);
-      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+      font-weight: 500;
     }
     
     .stats-container {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
     }
     @media (max-width: 820px) {
       .stats-container { grid-template-columns: repeat(3, 1fr); }
@@ -366,30 +375,28 @@
       .stats-container { grid-template-columns: 1fr; }
     }
     .stat-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 20px;
+      /* Material Outlined Card */
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: transform 0.25s var(--ease-apple), border-color 0.2s ease;
+      gap: 8px;
+      transition: background 0.3s var(--ease-google);
     }
     .stat-box:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
+      background: var(--md-sys-color-surface-container);
     }
     .stat-number {
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: var(--label-primary);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--md-sys-color-primary);
     }
     .stat-label {
-      font-size: 13px;
-      color: var(--label-secondary);
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
       font-weight: 500;
     }
 
@@ -399,24 +406,21 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
     .project-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--card-border);
+      /* Material Filled Card */
+      background: var(--md-sys-color-surface-container-high);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
-      transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple), border-color 0.2s ease;
+      gap: 16px;
+      transition: background 0.3s var(--ease-google);
     }
     .project-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.04);
+      background: #dfdfe6;
     }
     .project-meta {
       display: flex;
@@ -424,39 +428,38 @@
       justify-content: space-between;
     }
     .project-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(0, 113, 227, 0.08);
-      color: var(--accent-blue);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--radius-xs);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
       font-family: var(--font-mono);
-      letter-spacing: -0.01em;
     }
     .project-title {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--label-primary);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--md-sys-color-on-surface);
     }
     .project-desc {
       font-size: 14px;
-      color: var(--label-secondary);
-      line-height: 1.55;
+      line-height: 20px;
+      color: var(--md-sys-color-on-surface-variant);
       flex-grow: 1;
     }
     .project-footer-link {
       font-size: 14px;
       font-weight: 500;
-      color: var(--accent-blue);
+      color: var(--md-sys-color-primary);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 8px;
       margin-top: 8px;
-      transition: gap 0.2s ease;
+      padding: 8px 0;
+      transition: padding-left 0.2s ease;
     }
     .project-footer-link:hover {
-      gap: 7px;
+      padding-left: 4px;
     }
 
     /* ──────────────────────────────────────────
@@ -465,67 +468,68 @@
     .certs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
     .cert-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--card-border);
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--radius-md);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: transform 0.25s var(--ease-apple), border-color 0.2s ease;
+      gap: 12px;
+      transition: background 0.3s var(--ease-google);
     }
     .cert-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+      background: var(--md-sys-color-surface-container);
     }
     .cert-platform {
       display: inline-flex;
       align-items: center;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--label-tertiary);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .cert-platform .icon-svg {
+      color: var(--md-sys-color-primary);
     }
     .cert-title {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.4;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
       flex-grow: 1;
-      color: var(--label-primary);
+      color: var(--md-sys-color-on-surface);
+    }
+    .cert-title a {
+      transition: color 0.2s ease;
     }
     .cert-title a:hover {
-      color: var(--accent-blue);
+      color: var(--md-sys-color-primary);
     }
     .cert-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 8px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      padding-top: 16px;
     }
     .cert-date {
       font-family: var(--font-mono);
-      color: var(--label-tertiary);
+      font-size: 12px;
+      color: var(--md-sys-color-outline);
     }
     .cert-badge {
       font-weight: 500;
-      padding: 3px 8px;
-      background: var(--bg-secondary);
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--card-border);
-      color: var(--label-secondary);
-      font-size: 11px;
+      padding: 4px 8px;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: var(--radius-xs);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 12px;
     }
     .center-action-row {
       text-align: center;
-      margin-top: 32px;
+      margin-top: 40px;
     }
 
     /* ──────────────────────────────────────────
@@ -534,95 +538,94 @@
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
     .contact-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
+      /* Material Elevated Card Approximation */
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: transform 0.2s var(--ease-apple), border-color 0.2s ease;
+      gap: 16px;
+      transition: background 0.3s var(--ease-google);
     }
     .contact-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
+      background: var(--md-sys-color-surface-container-high);
     }
     .contact-icon {
-      width: 36px;
-      height: 36px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: var(--bg-secondary);
-      color: var(--label-primary);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid var(--card-border);
     }
     .contact-icon svg {
-      width: 18px;
-      height: 18px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
     .contact-details {
       min-width: 0;
     }
     .contact-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--label-tertiary);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
     }
     .contact-value {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
-      color: var(--label-primary);
+      color: var(--md-sys-color-on-surface);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     /* ──────────────────────────────────────────
-       FOOTER & FAB UTILITY
+       FOOTER & MATERIAL FAB
     ────────────────────────────────────────── */
     footer {
-      border-top: 1px solid var(--separator);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
       text-align: center;
-      padding: 40px 24px 60px;
-      font-size: 12px;
-      color: var(--label-tertiary);
-      background: var(--bg-secondary);
+      padding: 32px 24px 48px;
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      background: var(--md-sys-color-surface-container);
     }
     
     .fab-top {
       position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      color: var(--label-primary);
-      border: 1px solid var(--card-border);
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: none;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 8px 3px rgba(0,0,0,0.15);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+      transform: translateY(16px);
+      transition: opacity 0.25s var(--ease-google), transform 0.25s var(--ease-google), box-shadow 0.2s var(--ease-google);
       z-index: 90;
     }
+    .fab-top:hover {
+      box-shadow: 0 6px 10px 4px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
     .fab-top svg {
-      width: 16px;
-      height: 16px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
     .fab-top.visible {
@@ -634,7 +637,7 @@
 </head>
 <body>
 
-  <!-- APPLE TRANSLUCENT NAVIGATION BAR -->
+  <!-- MATERIAL TOP APP BAR -->
   <header class="site-nav" id="navBar">
     <div class="nav-inner">
       <span class="nav-brand">Praveen Kumar</span>
@@ -946,7 +949,7 @@
         <a class="contact-card" href="https://medium.com/@praveenkhumar" target="_blank">
           <div class="contact-icon">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M13.54 12a6.8 6.8 0 1 1-13.54 0 6.8 6.8 0 0 1 13.54 0zM21 12c0 3.54-1.5 6.4-3.37 6.4S14.25 15.54 14.25 12s1.5-6.4 3.38-6.4S21 8.46 21 12zm3 0c0 3.25-.43 5.9-1 5.9s-1-2.65-1-5.9.43-5.9 1-5.9 1 2.65 1 5.9z"/>
+              <path d="M13.54 12a6.8 6.8 0 1 1-13.54 0 6.8 6.8 0 0 1 13.54 0zM21 12c0 3.54-1.5 6.4-3.37 6.4S14.25 15.54 14.25 12s1.5-6.4 3.38-6.4S21 8.46 21 12zm3 0c0 3.25-.43 5.9-1.5 5.9s-1-2.65-1-5.9.43-5.9 1-5.9 1 2.65 1 5.9z"/>
             </svg>
           </div>
           <div class="contact-details">
@@ -959,7 +962,7 @@
 
   </main>
 
-  <!-- BACK TO TOP FAB BUTTON -->
+  <!-- MATERIAL FAB (Floating Action Button) -->
   <button class="fab-top" id="fabTop" aria-label="Scroll to top" title="Scroll to top">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/>
